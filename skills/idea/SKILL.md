@@ -5,7 +5,7 @@ description: Create, resume, update, or list parked ideas in ~/1Personal/01Ideas
 
 # Ideas
 
-Parked ideas live in `/Users/abhishekranjan/1Personal/01Ideas/`. Each idea is one folder with an `IDEA.md`, plus optional working files. The index is `01Ideas/README.md`, and the template is `01Ideas/_template/IDEA.md`.
+Parked ideas live in `~/1Personal/01Ideas/`. Each idea is one folder with an `IDEA.md`, plus optional working files. The index is `01Ideas/README.md`, and the template is `01Ideas/_template/IDEA.md`.
 
 ## Create a new idea
 

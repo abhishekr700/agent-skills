@@ -22,7 +22,7 @@ Look for, strongest signal first:
 4. Approaches the user confirmed worked well (worth keeping, not only failures).
 
 ## 2. Check what already exists
-Read before proposing: `~/.claude/CLAUDE.md`, the project's `CLAUDE.md`/`AGENTS.md`, the project memory dir
+Read before proposing: `~/.claude/CLAUDE.md` (a link to `global/AGENTS.md` in the `agent-skills` repo), the project's `AGENTS.md`, the project memory dir
 (`~/.claude/projects/<slug>/memory/`, index `MEMORY.md`), and skills in `~/.claude/skills/` and `.claude/skills/`.
 Also any repo files that act as instructions for other agents (e.g. skill templates the repo deploys).
 
@@ -32,10 +32,10 @@ or wouldn't have changed what I did.
 ## 3. Route each lesson to one home
 | Lesson | Home |
 |---|---|
-| How the user wants me to work, everywhere | `~/.claude/CLAUDE.md` |
+| How the user wants me to work, everywhere | `global/AGENTS.md` in the `agent-skills` repo |
 | Facts/rules about one repo, useful to any agent | that repo's `AGENTS.md` |
 | Project state, decisions and their why | memory file + one index line |
-| A procedure or domain knowledge needed only sometimes | a skill (edit an existing one if it covers the area; otherwise new) |
+| A procedure or domain knowledge needed only sometimes | a skill (edit an existing one if it covers the area; otherwise new): in that repo's `.agents/skills/` when it is about one project, in `agent-skills` when it helps everywhere |
 | Must happen every time, no judgement | a hook (via the `update-config` skill) |
 | Something agents elsewhere should learn | the source that deploys their instructions, not the deployed copy |
 
