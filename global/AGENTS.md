@@ -39,8 +39,15 @@ investigating, checking, analysing, reviewing, searching, or processing output.
 - Ansible and Terraform live in `~/1Personal/02Projects/ansible` (one folder per host, e.g. `atlas/`). Read its `AGENTS.md` before any infra work, and look for existing setups before creating files. `05NAS` holds only crons and scripts.
 - Before running a playbook or other state-changing command on a remote host: show the file path, the new or changed tasks, the files it writes on the host and the `--check --diff` result, then wait for an explicit go-ahead.
 
+## Docker
+
+- The laptop is low on memory: don't start Docker Desktop. Run throwaway containers and tests on atlas (`ssh atlas`, arm64). Use Docker Desktop only if atlas can't do it, and quit it afterwards.
+- atlas also runs production, so keep tests separate: files in `~/docker-tests/<name>`, their own compose project and network, memory limits, no production data, secrets or volumes, and no published ports (use `docker compose exec`).
+- Afterwards remove only what the test created: `docker compose down -v` in its folder, then the folder. Never run `docker system prune` there.
+
 ## Small habits
 
+- When a change could live in more than one app, ask which one should own it before building, even if another session's request already assumes an answer.
 - Before asking the user to do a manual step, check whether it's already done (e.g. `auth status`) or whether you can do it yourself (edit an env file, trigger a build). For web UI steps, give the direct settings URL, not a menu path.
 - Text loaded every session (AGENTS.md, skill descriptions, agent rules) stays short; detail goes in skill bodies or linked files.
 - Agent instructions are written only in `AGENTS.md`; `CLAUDE.md` and `GEMINI.md` just contain `@AGENTS.md`. Project-only procedures are skills in that repo's `.agents/skills/` (with `.claude/skills` linked to it); ones useful everywhere go in the `agent-skills` repo, which also holds this file (`global/AGENTS.md`).
