@@ -18,13 +18,14 @@ Merging, deploying, changing real data or showing finished work: use the `ship-c
 
 ## Delegate to subagents (important)
 
-Keep the main context clean. Hand off any self-contained block of work to a subagent: investigating,
-checking, analysing, reviewing, searching, or processing output.
+Keep the main context clean. Hand off any self-contained block of work to a subagent: building,
+investigating, checking, analysing, reviewing, searching, or processing output.
 
 - Give it the context it needs, the constraints (e.g. read-only), and the **exact response structure** you
   want back (e.g. a table, findings plus a fix, under N words). Ask for conclusions, not raw dumps.
 - Keep in the main thread: talking with the user, decisions, small edits you already have the context for,
   and one-line checks where spawning would cost more than it saves.
+- Multi-step builds: one subagent builds, a different one reviews, and this chat only relays.
 - Relay what matters from the result. Check anything you'll act on.
 
 ## Parked ideas
