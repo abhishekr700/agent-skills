@@ -31,8 +31,11 @@ The project's own release skill or `AGENTS.md` comes first for commands and orde
 ## 5. Real data
 - Dry run or count first, and look for records that already exist.
 - Save the old values somewhere that lasts, so it can be undone.
+- Bulk changes: full backup with a tested restore first, then batches, each with an undo file saved before the commit.
 - Change or load 1 or 2 records, check them, then the rest. Check the totals afterwards.
 
 ## 6. Show it
 - UI change: the exact URL, the clicks to reach it, and a screenshot, on a page where the user's own data shows it.
+- Say which records a feature or backfill does **not** cover, and when the user will first see it.
+- Before reporting on another session's work, check what is live now.
 - Say in plain words what is live, what is waiting for the user, and what is still unproven.
